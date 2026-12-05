@@ -1,0 +1,303 @@
+\documentclass[10pt,twoside,leqno]{amsart}
+% Printed page and type area of the Proceedings of the AMS.
+\usepackage[
+  paperwidth=7in,paperheight=10in,
+  textwidth=30pc,textheight=584pt,hcentering,
+  top=73bp,headheight=8pt,headsep=14pt
+]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[mathscr]{eucal}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A complemented copy of l1 in B(lp)},pdfauthor={Tomasz Kania}}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\B}{\EuScript{B}}
+\newcommand{\K}{\EuScript{K}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\operatorname{id}}
+\DeclarePairedDelimiterX{\pair}[2]{\langle}{\rangle}{#1,#2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A complemented copy of $\ell_1$ in $\B(\ell_p)$}
+\author[T.~Kania]{Tomasz Kania}
+\address[T.~Kania]{Mathematical Institute\\Czech Academy of Sciences\\\v Zitn\'a 25\\115 67 Praha 1\\Czech Republic and Institute of Mathematics and Computer Science\\Jagiellonian University\\{\L}ojasiewicza 6, 30-348 Krak\'{o}w, Poland}
+\email{kania@math.cas.cz, tomasz.marcin.kania@gmail.com}
+\thanks{RVO: 67985840.}
+\subjclass[2020]{Primary 46B03, 47L10. Secondary 46B20}
+\keywords{Grothendieck space, complemented subspace, Calkin algebra, convolution operator, Boolean cube}
+\date{}
+\begin{document}
+\begin{abstract}
+For $1<p<\infty$, the space $\B(\ell_p)$ of bounded operators on $\ell_p$ is Grothendieck exactly when $p=2$. For $p\ne2$, the permutations that flip a single binary digit span a complemented copy of $\ell_1$ in $\B(\ell_p)$. We give a positive coefficient map onto $\ell_1$ which vanishes on the compact operators. The same copy therefore survives in the Calkin algebra. The proof uses a dimension-independent estimate for the singleton coefficients of convolution operators on finite Boolean cubes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A Banach space is \emph{Grothendieck} if every weak$^*$-convergent sequence in its dual converges weakly. Diestel \cite[Problem~2]{D} raised the question for operators on a Hilbert space. Diestel and Uhl \cite[p.~180]{DU} suggested more generally that $\B(E)$ might be Grothendieck for every reflexive Banach space $E$. Pfitzner \cite[p.~370, Corollary~7]{P} proved that every von Neumann algebra is Grothendieck, answering Diestel's question for $\B(H)$ (see also \cite[Corollary~4.2.2]{GK}). The real Hilbert case follows by viewing $\B(H)$ as the fixed points of conjugation on $\B(H_{\mathbb C})$, a complemented subspace of its underlying real space.
+
+The author \cite{K} gave a negative answer for general reflexive spaces. For $1<r<\infty$, he took $E=(\bigoplus_{n\geqslant1}\ell_1^n)_{\ell_r}$ and used a result of Johnson \cite{J} to obtain a complemented copy of $\ell_1$ in $\B(E)$. Each such $E$ contains $\ell_1^n$ isometrically for every $n$, which precludes superreflexivity. The author and Laustsen \cite{KL} proved that $\B(E)$ has a unique maximal ideal. Here $E$ is the dual of $(\bigoplus_{n\geqslant1}\ell_\infty^n)_{\ell_{r'}}$, where $1/r+1/r'=1$, and their theorem treats both spaces. Beanland, Laustsen and the author \cite[Theorem~1.1]{BKL} established failure of the Grothendieck property for the operator algebras of Tsirelson's space and of the $r$th Baernstein spaces, $1<r<\infty$.
+
+The closing remark of \cite{K} proposed superreflexivity of $E$ as a sufficient condition for $\B(E)$ to be Grothendieck, or at least for $\B(E)^*$ to be weakly sequentially complete. The case of $\ell_p$ for $1<p<\infty$, $p\ne2$, was raised explicitly in \cite[Section~3]{BKL}. In their survey, Gonz\'alez and the author \cite[Section~5.3, Problem~28]{GK} ask whether superreflexivity of $E$ suffices and single out the case $E=\ell_p$. The following theorem answers both parts of Problem~28.
+
+Identify the countable Boolean group $G$ with $\mathbb N_0$ under bitwise addition modulo two, written $\oplus$. Put $s_j=2^{j-1}$ for $j\geqslant1$ and $F_n=\{0,\ldots,2^n-1\}$. Write $\delta_k$ for the point mass at $k\in G$, and let $(e_k)_{k\geqslant1}$ denote the standard unit vector basis of $\ell_1$. We use the bilinear duality pairing $\pair{x^*}{x}$ for $x^*\in X^*$ and $x\in X$. Write $\delta_i^*$ for evaluation at $i$.
+
+For $1<p<\infty$ put
+\[
+ M_p=\max_{0\leqslant t\leqslant1}\frac{|t-t^{p-1}|}{1+t^p}.
+\]
+This is also the numerical radius of the quarter-turn on real $\ell_p^2$ \cite{MMP}.
+
+\begin{mainthm}\label{th:main}
+Let $1<p<\infty$, $p\ne2$, and let $\mathcal U$ be a free ultrafilter on $\N$. Over either scalar field the formulae
+\[
+ (Je_j)\delta_k=\delta_{k\oplus s_j},\qquad
+ (RT)_j=\lim_{n\to\mathcal U}2^{-n}\sum_{k=0}^{2^n-1} t_{k\oplus s_j,k},
+\]
+where $t_{ik}=\pair{\delta_i^*}{T\delta_k}$, define bounded linear maps
+\[
+ J:\ell_1\longrightarrow\B(\ell_p(G)),\qquad
+ R:\B(\ell_p(G))\longrightarrow\ell_1 .
+\]
+They satisfy $RJ=\id_{\ell_1}$, $\norm J=1$ and $\norm R\leqslant M_p^{-1}$. Both maps preserve positivity, and $R$ annihilates $\K(\ell_p(G))$. Consequently $\B(\ell_p)$ and its Calkin algebra $\B(\ell_p)/\K(\ell_p)$ each contain a complemented copy of $\ell_1$ and fail the Grothendieck property.
+\end{mainthm}
+
+The distinction between $p=2$ and $p\ne2$ appears already in $\ell_p^2$. Evaluating the coordinate flip on suitable dual pairs produces an ellipse. Its minor semiaxis gives the radius of a disc (Figure~\ref{fig:flip}) on which Cauchy's estimate extracts all the singleton coefficients at once, independently of the dimension of the cube.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=2.4cm,y=2.4cm,font=\footnotesize,
+  axis/.style={->,thin,draw=black!55},
+  locus/.style={draw=black,line width=.8pt}
+]
+  \foreach \offset/\exponent in {0/2,2.35/3}{
+    \begin{scope}[shift={(\offset,0)}]
+      \ifnum\exponent=3
+        \fill[black!16] (0,0) circle[radius=2/9];
+      \fi
+      \draw[axis] (-.96,0) -- (1.01,0) node[above left] {$\operatorname{Re} z$};
+      \draw[axis] (0,-.36) -- (0,.49) node[above] {$\operatorname{Im} z$};
+      \ifnum\exponent=2
+        \draw[locus] (-4/5,0) -- (4/5,0);
+        \foreach \x/\lbl in {-0.8/{-4/5},0.8/{4/5}}{
+          \fill (\x,0) circle[radius=.018];
+          \node[below=2pt] at (\x,0) {$\lbl$};
+        }
+      \else
+        \draw[black!65,densely dashed] (0,0) circle[radius=2/9];
+        \draw[locus] (0,0) ellipse[x radius=2/3,y radius=2/9];
+        \node[below right,inner sep=1.5pt] at (2/3,0) {$2/3$};
+        \node[below left,inner sep=1.5pt] at (-2/3,0) {$-2/3$};
+        \node[above right,inner sep=1.5pt] at (0,2/9) {$2/9$};
+      \fi
+      \node[below] at (0,-.36) {$p=\exponent$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Values of $\pair{y_\theta}{Sx_\theta}$ for the coordinate ratio $b/a=1/2$,
+drawn to the same scale. At $p=2$ the values fill a real segment.
+At $p=3$ they trace an ellipse whose convex hull contains the shaded disc
+of radius $2/9$.}
+\label{fig:flip}
+\end{figure}
+
+\section{The Boolean-cube construction}
+
+We first work over $\C$. For $y\in\ell_q$ and $x\in\ell_p$ the pairing is $\pair{y}{x}=\sum_k y_kx_k$, where $q=p/(p-1)$. Let $S(\xi_0,\xi_1)=(\xi_1,\xi_0)$ on $\ell_p^2$.
+
+\begin{lemma}\label{lem:ellipse}
+For $p\ne2$, the convex hull of the values $\pair{y}{Sx}$ with $x\in\ell_p^2$, $y\in\ell_q^2$ and $\norm x_p=\norm y_q=\pair{y}{x}=1$ contains the closed disc of radius $M_p$ centred at zero.
+\end{lemma}
+
+\begin{proof}
+For $0<t<1$, put $a=(1+t^p)^{-1/p}$ and $b=ta$. For $\theta\in\mathbb R$, the vector $x_\theta=(a,be^{i\theta})$ and the functional $y_\theta=(a^{p-1},b^{p-1}e^{-i\theta})$ have norm one, and $\pair{y_\theta}{x_\theta}=a^p+b^p=1$. Writing $\alpha=a^{p-1}b$ and $\beta=ab^{p-1}$ gives
+\[
+ \pair{y_\theta}{Sx_\theta}
+ =\alpha e^{i\theta}+\beta e^{-i\theta}
+ =(\alpha+\beta)\cos\theta+i(\alpha-\beta)\sin\theta .
+\]
+Since $\alpha,\beta>0$, this ellipse has semiaxes $\alpha+\beta$ and
+$|\alpha-\beta|=|t-t^{p-1}|/(1+t^p)$. Its convex hull therefore contains the disc of the latter radius. For $p\ne2$ this radius is positive on $(0,1)$ and vanishes at both endpoints, so some $t\in(0,1)$ attains $M_p$.
+\end{proof}
+
+For $g\in F_n$, let $(\tau_g\xi)(k)=\xi(k\oplus g)$. A convolution operator on $\ell_p(F_n)$ is a sum $C=\sum_{g\in F_n} c_g\tau_g$. The coefficients are unique since $C\delta_0=\sum_g c_g\delta_g$.
+
+\begin{proposition}\label{prop:finite}
+Let $1<p<\infty$ and $p\ne2$. Over either scalar field every convolution operator $C$ on $\ell_p(F_n)$ satisfies
+\begin{equation}\label{eq:estimate}
+ \sum_{j=1}^n|c_{s_j}|\leqslant M_p^{-1}\norm C .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Suppose first that the scalars are complex. Binary digits identify $F_n$ with $\{0,1\}^n$. In the resulting product realisation of $\ell_p(F_n)$, a simple tensor $x_1\otimes\cdots\otimes x_n$ takes the value $\prod_j x_j(k_j)$ at $(k_1,\ldots,k_n)$, and its norm is $\prod_j\norm{x_j}_p$. The corresponding identity holds for product functionals in $\ell_q(F_n)$. The operator $\tau_{s_j}$ acts as $S$ in the $j$th factor and as the identity in the other factors.
+
+Let $A(g)$ be the set of non-zero digits of $g$ and put
+\[
+ F(z_1,\ldots,z_n)=\sum_{g\in F_n}c_g\prod_{j\in A(g)}z_j.
+\]
+For any independently chosen unit pairs $(x_j,y_j)$ with $\pair{y_j}{x_j}=1$, write $z_j=\pair{y_j}{Sx_j}$. Multiplying coordinate pairings gives
+\[
+ F(z_1,\ldots,z_n)
+  =\pair[\big]{y_1\otimes\cdots\otimes y_n}{C(x_1\otimes\cdots\otimes x_n)}.
+\]
+Consequently $|F|\leqslant\norm C$ on the product of the sets of these values. With the other variables fixed, $F$ is affine and $|F|$ is convex, so the same bound holds on the convex hull in each variable successively. Lemma~\ref{lem:ellipse} gives $|F(z)|\leqslant\norm C$ throughout $\{|z_j|\leqslant M_p:1\leqslant j\leqslant n\}$. Choose complex units $\omega_j$ with $c_{s_j}\omega_j=|c_{s_j}|$. The derivative of $w\mapsto F(w\omega_1,\ldots,w\omega_n)$ at zero is $\sum_j|c_{s_j}|$. Cauchy's estimate on $|w|=M_p$ proves \eqref{eq:estimate}.
+
+For a real matrix $L$ and its complexification $L_{\C}$, real linearity gives
+$\operatorname{Re}(e^{i\theta}L_{\C}\xi)=L\operatorname{Re}(e^{i\theta}\xi)$. Hence
+\[
+ \int_0^{2\pi}\norm{\operatorname{Re}(e^{i\theta}L_{\C}\xi)}_p^p\,d\theta
+ \leqslant \norm L^p\int_0^{2\pi}\norm{\operatorname{Re}(e^{i\theta}\xi)}_p^p\,d\theta .
+\]
+For a complex vector $v$ the integral on the left with $v$ in place of $L_{\C}\xi$ is $c_p\norm v_p^p$, where $c_p=\int_0^{2\pi}|\cos\theta|^p\,d\theta$. Cancelling $c_p$ gives $\norm{L_{\C}}=\norm L$, the reverse inequality following by restriction. Applying the complex estimate to a real convolution matrix now gives \eqref{eq:estimate} over $\mathbb R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The translations on $\ell_p(G)$ are isometries, so $J(a)=\sum_j a_j\tau_{s_j}$ converges in operator norm for $a\in\ell_1$ and $\norm J\leqslant1$. Since $Je_1$ is an isometry, $\norm J=1$. For $T=(t_{ik})\in\B(\ell_p(G))$, its compression $T_n$ to $\ell_p(F_n)$ has norm at most $\norm T$, since both extension by zero and restriction have norm one. The translation average
+\[
+ \mathcal A_n(T_n)=2^{-n}\sum_{g\in F_n}\tau_g T_n\tau_g
+\]
+also has norm at most $\norm T$. It commutes with all translations, and so is the convolution operator whose coefficients form its column at $0$, since commutation determines every other column from this one. The vector $R_nT$ of its singleton coefficients therefore satisfies
+\[
+ (R_nT)_j=2^{-n}\sum_{k\in F_n}t_{k\oplus s_j,k}\quad(1\leqslant j\leqslant n),
+ \qquad \norm{R_nT}_1\leqslant M_p^{-1}\norm T
+\]
+by Proposition~\ref{prop:finite}. Extend this vector by zero beyond $n$. Its coordinatewise ultralimit is the sequence $RT$ in the statement, since $n\geqslant j$ eventually for each fixed $j$. For each $m$,
+\[
+ \sum_{j=1}^m|(RT)_j|
+ =\lim_{n\to\mathcal U}\sum_{j=1}^m|(R_nT)_j|
+ \leqslant M_p^{-1}\norm T .
+\]
+It follows that $R$ is linear into $\ell_1$ and $\norm R\leqslant M_p^{-1}$.
+
+For $j\leqslant n$, the compression of $\tau_{s_j}$ is the same translation on $F_n$. For $j>n$, its compression is zero because $F_n\oplus s_j$ is disjoint from $F_n$. Hence $R_nJ(a)=(a_1,\ldots,a_n)$ on its first $n$ coordinates, and $RJ=\id_{\ell_1}$. For compact $T$, the weak nullity of $(\delta_k)$ gives $\norm{T\delta_k}_p\to0$. The absolute value of each entry $t_{k\oplus s_j,k}$ is bounded by $\norm{T\delta_k}_p$, whose averages over $F_n$ tend to zero. Thus $R$ vanishes on $\K(\ell_p)$. The entry formula also shows that $R$ is positive in the entrywise order, and $J$ is positive since the translations are permutation matrices.
+
+Write $X=\B(\ell_p(G))$. Let $Q:X\to Y$ be either the identity on $X$ or the quotient onto the Calkin algebra. In both cases there is a bounded $R_Y:Y\to\ell_1$ such that $R_YQ=R$. Put $J_Y=QJ$. Then $R_YJ_Y=\id_{\ell_1}$, so $J_YR_Y$ is a projection onto a copy of $\ell_1$. For an explicit witness to failure of the Grothendieck property in either space, put
+\begin{align*}
+ \pair{h_m^Y}{v} &= \sum_{j\geqslant m}(R_Yv)_j &&(v\in Y),\\
+ \pair{\Phi_Y}{f} &= \lim_{k\to\mathcal U}\pair{f}{J_Y e_k} &&(f\in Y^*).
+\end{align*}
+For each $v\in Y$ the tails tend to zero. Since $\pair{h_m^Y}{J_Y e_k}=1$ whenever $k\geqslant m$, we have $\pair{\Phi_Y}{h_m^Y}=1$ for every $m$. Hence $(h_m^Y)$ is weak$^*$-null and fails to converge weakly.
+\end{proof}
+
+\section{Consequences and remarks}
+
+\begin{remark}
+The coefficient map respects adjoints. Write $R_p$ for $R$ on $\B(\ell_p)$ and let $T'$ be the Banach adjoint on $\ell_q$, so that $\pair{T'y}{x}=\pair{y}{Tx}$. For $n\geqslant j$, the substitution $k\mapsto k\oplus s_j$ in the matrix formula gives $R_q(T')_j=R_p(T)_j$ after taking the ultralimit. Thus $\norm{R_p}=\norm{R_q}$, since $\ell_p$ is reflexive. Even the fixed ratio $2$ in the ellipse construction gives $\norm{R_p}\leqslant1/\max\{d_p,d_q\}$, where $d_p=|2-2^{p-1}|/(1+2^p)$.
+
+For the optimised bound, write $f_p(t)=|t-t^{p-1}|/(1+t^p)$. Then $f_p(1/t)=f_p(t)$ for $t>0$, and $f_q(t^{p-1})=f_p(t)$, so $M_p=M_q$. For each $0<t<1$, $f_p(t)\to t$ as $p\to\infty$. Since $M_p\leqslant1$, this gives $M_p\to1$ as $p\to\infty$ and, by duality, as $p\downarrow1$. For example, $M_{3/2}=M_3\simeq0.22708$ and $M_8\simeq0.58598$.
+\end{remark}
+
+\begin{remark}
+At $p=2$ the ellipse degenerates to a segment. The translations still span a copy of $\ell_1$. Indeed, for $a$ supported on $[n]=\{1,\ldots,n\}$, the Walsh characters on $F_n$ diagonalise $J(a)$ on every coset of $F_n$, giving
+\[
+ \norm{J(a)}=\max_{\varepsilon_j=\pm1}
+ \left|\sum_{j=1}^{n}a_j\varepsilon_j\right|.
+\]
+For real scalars this equals $\norm a_1$. For complex scalars it is at least $(2/\pi)\norm a_1$, by averaging $\sum_j|\operatorname{Re}(e^{i\theta}a_j)|$ in $\theta$ and then choosing the signs.
+
+The obstruction to complementation is visible on the finite cubes. Under the Walsh transform, convolutions on $\ell_2(F_n)$ act as multiplication by arbitrary functions on the sign cube, with the supremum norm. For independent uniform signs let $S_n=\sum_{j=1}^n\varepsilon_j$. The multiplier $m=\operatorname{sgn}(S_n)$, with $\operatorname{sgn}(0)=0$, has norm one. Its singleton coefficients are $\widehat m(\{j\})=\mathbb E[m\varepsilon_j]$, so
+\[
+ \sum_{j=1}^n|\widehat m(\{j\})|
+ \ \geqslant\ \mathbb E|S_n|
+ \ \geqslant\ \frac{(\mathbb E S_n^2)^{3/2}}{(\mathbb E S_n^4)^{1/2}}
+ \ =\ \frac{n^{3/2}}{(3n^2-2n)^{1/2}} .
+\]
+Here the lower bound follows from H\"older's inequality. Hence the constant in \eqref{eq:estimate} cannot be uniform in $n$ when $p=2$. Pfitzner's theorem rules out any complemented copy of $\ell_1$ in $\B(\ell_2)$.
+\end{remark}
+
+\begin{remark}
+For $T\in\B(\ell_p(G))$ take the weak operator ultralimit
+\[
+ \mathcal A(T)=\lim_{n\to\mathcal U}2^{-n}\sum_{g\in F_n}\tau_g T\tau_g .
+\]
+Reflexivity of $\ell_p(G)$ gives this limit on bounded sets by testing against pairs in $\ell_p(G)\times\ell_q(G)$. For each fixed $h\in G$, conjugation by $\tau_h$ permutes the summands once $h\in F_n$. Thus $\mathcal A(T)$ commutes with every translation, and $\mathcal A$ fixes every operator with this property. It is a contractive projection onto $\mathrm{CV}_p(G)$, the space of translation-invariant operators on this abelian group. The matrix formula of Theorem~\ref{th:main} says precisely that $(RT)_j=\pair{\delta_{s_j}^*}{\mathcal A(T)\delta_0}$. The underlying invariant mean is $f\mapsto\lim_{n\to\mathcal U}2^{-n}\sum_{g\in F_n}f(g)$ on $\ell_\infty(G)$. For the general theory of convolution operators on $L_p$ see Herz \cite{H} and Derighetti \cite{De}.
+\end{remark}
+
+The weaker conjecture about the dual in \cite{K} also fails. For either algebra $Y$ in the proof of Theorem~\ref{th:main}, $J_Y^*R_Y^*=\id_{\ell_\infty}$ embeds $\ell_\infty$ complementably in $Y^*$. Its subspace $c_0$ prevents weak sequential completeness, as the partial sums of the unit vector basis of $c_0$ are weakly Cauchy and have no weak limit there.
+
+\begin{corollary}\label{cor:corner}
+If $E$ contains a complemented copy of $\ell_p$ for some $1<p<\infty$, $p\ne2$, then $\B(E)$ and $\B(E)/\K(E)$ each contain a complemented copy of $\ell_1$. In particular, both fail the Grothendieck property.
+\end{corollary}
+\begin{proof}
+Choose $i:\ell_p\to E$ and $\pi:E\to\ell_p$ with $\pi i=\id_{\ell_p}$. The maps $A\mapsto iA\pi$ and $T\mapsto\pi Ti$ compose to the identity on $\B(\ell_p)$. Both preserve compactness and hence give the same factorisation of the identity on the Calkin algebra of $\ell_p$. The conclusion follows from Theorem~\ref{th:main}, since the two projections onto $\ell_1$ transfer through these maps.
+\end{proof}
+
+Examples include $L_p[0,1]$ (conditional expectation onto a countable partition into sets of positive measure), the Schatten class $S_p$ (the diagonal projection), and $\ell_p\oplus\ell_2$ (the first coordinate). Arias and Farmer \cite[Theorem~2.1]{AF} proved that $\B(L_p[0,1])$ and $\B(\ell_p)$ are isomorphic as Banach spaces.
+
+\begin{corollary}\label{cor:block}
+For $1<p,r<\infty$, $p\ne2$, let
+\[
+ E_{p,r}=\left(\bigoplus_{n\geqslant1}\ell_p(F_n)\right)_{\ell_r}.
+\]
+Both $\B(E_{p,r})$ and its Calkin algebra contain a complemented copy of $\ell_1$ and fail the Grothendieck property.
+\end{corollary}
+\begin{proof}
+For $a\in\ell_1$ define $J_E(a)$ blockwise, using $\sum_{j=1}^n a_j\tau_{s_j}$ on the $n$th block. Then $\norm{J_E}\leqslant1$. Given $T\in\B(E_{p,r})$, average its $n$th diagonal block over $F_n$. Its singleton coefficients have $\ell_1^n$-norm at most $M_p^{-1}\norm T$ by Proposition~\ref{prop:finite}. Their coordinatewise ultralimit defines $R_E:\B(E_{p,r})\to\ell_1$ with the same bound. The first $n$ coefficients on the $n$th block of $J_E(a)$ are $a_1,\ldots,a_n$, so $R_EJ_E=\id_{\ell_1}$.
+
+For compact $T$ the norms of its diagonal blocks tend to zero. Indeed, any sequence of unit vectors supported in successive blocks is weakly null, since the dual is the $\ell_{r'}$-sum of the block duals, $r'=r/(r-1)$. Compactness therefore gives norm convergence of their images to zero. Taking vectors that norm the diagonal blocks proves the assertion. Hence $R_E$ factors through the Calkin algebra as well.
+\end{proof}
+
+For $r\ne p$, $E_{p,r}$ does not even contain $\ell_p$. The image of the $\ell_p$ unit vector basis under an embedding would be weakly null. Its projections onto finite initial sums tend to zero, so a subsequence admits disjoint block approximations with summable errors. Partial sums of length $N$ would then grow both as $N^{1/r}$ and as $N^{1/p}$.
+
+These spaces are superreflexive, since they embed isometrically into the uniformly convex space $\ell_r(\ell_p)$. For $r=2$ one can quantify their proximity to the parallelogram law. The least $C$ such that
+\[
+ \norm{x+y}^2+\norm{x-y}^2\leqslant2C(\norm x^2+\norm y^2)
+\]
+for all $x,y\in E_{p,2}$ is $2^{|2/p-1|}$. Indeed, this is Clarkson's von Neumann--Jordan constant for each block $\ell_p(F_n)$ \cite{Cl}, and summing the block inequalities preserves the constant in an $\ell_2$-sum. Thus it can be arbitrarily close to one among these examples.
+
+\begin{remark}
+The tail functionals also realise the cone criterion of Polyrakis and Xanthos \cite[Theorem~15]{PX}. For a real Banach space $X$ the criterion says that $X$ fails the Grothendieck property if and only if there is a cone $P\subset X^*$ with a bounded base cut out by some $\Phi\in X^{**}$ such that its positive prepolar
+\[
+ P_0=\{x\in X:\pair{f}{x}\geqslant0\ \text{for all } f\in P\}
+\]
+has empty norm interior and contains a quasi-interior point relative to $d_P$. This last condition means that some $x_0\in P_0$ has $\bigcup_{k\geqslant1}[-kx_0,kx_0]$ dense in $X$ for the seminorm
+\[
+ d_P(x)=\sup\{|\pair{f}{x}|:f\in P,\ \norm f\leqslant1\}.
+\]
+Here $x\in[-w,w]$ means $w+x,w-x\in P_0$.
+
+For $X=\B(\ell_p(G))$ over the real field, take $h_m=h_m^X$ and $\Phi=\Phi_X$ from the proof of Theorem~\ref{th:main}. Put $D=\{\gamma\in\ell_\infty:0\leqslant\gamma_1\leqslant\gamma_2\leqslant\cdots\}$ and $P=R^*D$. Since $J^*R^*=\id_{\ell_\infty}$, $P$ is closed. For every non-zero $\gamma\in D$ we have $\pair{\Phi}{R^*\gamma}=\lim_j\gamma_j=\norm\gamma_\infty>0$. Thus the slice $\{f\in P:\pair{\Phi}{f}=1\}$ meets each non-zero ray of $P$ exactly once. This base is bounded by $\norm R$, since $\norm\gamma_\infty=1$ on the slice. Taking successive increments expresses each $\gamma\in D$ as a norm-convergent positive sum of the tail indicators $\mathbf{1}_{[m,\infty)}$. It follows that $P_0=\{T:\pair{h_m}{T}\geqslant0\text{ for all }m\}$. For $T\in P_0$ and $\varepsilon>0$, choose $m$ with $\pair{h_m}{T}<\varepsilon$. Then $T-\varepsilon Je_m$ lies outside $P_0$, proving that $P_0$ has empty interior.
+
+Finally, take $x_0=J((2^{-j})_{j\geqslant1})$. Each $\pair{h_m}{x_0}=2^{1-m}>0$, whereas the tails of any $T\in\ker R+J(c_{00})$ are eventually zero. Thus $|\pair{h_m}{T}|\leqslant k \pair{h_m}{x_0}$ for all $m$ with a single $k$ depending on $T$. This puts $T$ in $[-kx_0,kx_0]$. The decomposition $T=(T-JRT)+JRT$ gives norm density of $\ker R+J(c_{00})$, hence density for $d_P\leqslant\norm{\cdot}$.
+\end{remark}
+
+These examples leave the following question. If $E$ is infinite-dimensional and superreflexive and $\B(E)$ is Grothendieck, must $E$ be isomorphic to a Hilbert space? One may ask the same question under reflexivity alone. Beanland, Laustsen and the author \cite[Section~3]{BKL} asked whether $\B(E)$ is Grothendieck for every weak Hilbert space $E$.
+
+\begin{thebibliography}{99}
+\bibitem{AF}
+A.~Arias and J.~D.~Farmer, \emph{On the structure of tensor products of $\ell_p$-spaces}, Pacific J. Math. \textbf{175} (1996), 13--37.
+\bibitem{BKL}
+K.~Beanland, T.~Kania and N.~J.~Laustsen, \emph{The algebras of bounded operators on the Tsirelson and Baernstein spaces are not Grothendieck spaces}, Houston J. Math. \textbf{45} (2019), no.~2, 553--566.
+\bibitem{Cl}
+J.~A.~Clarkson, \emph{The von Neumann--Jordan constant for the Lebesgue spaces}, Ann. of Math. (2) \textbf{38} (1937), 114--115.
+\bibitem{De}
+A.~Derighetti, \emph{Convolution Operators on Groups}, Lecture Notes of the Unione Matematica Italiana, vol.~11, Springer, Heidelberg, 2011.
+\bibitem{D}
+J.~Diestel, \emph{Grothendieck spaces and vector measures}, in \emph{Vector and Operator Valued Measures and Applications} (Alta, Utah, 1972), D.~H.~Tucker and H.~B.~Maynard (eds.), Academic Press, New York, 1973, 97--108.
+\bibitem{DU}
+J.~Diestel and J.~J.~Uhl, Jr., \emph{Vector Measures}, Mathematical Surveys, vol.~15, American Mathematical Society, Providence, RI, 1977.
+\bibitem{GK}
+M.~Gonz\'alez and T.~Kania, \emph{Grothendieck spaces: the landscape and perspectives}, Japan. J. Math. \textbf{16} (2021), 247--313. The numbering used here is that of the author version, \href{https://arxiv.org/abs/2102.03838}{arXiv:2102.03838}.
+\bibitem{H}
+C.~Herz, \emph{The theory of $p$-spaces with an application to convolution operators}, Trans. Amer. Math. Soc. \textbf{154} (1971), 69--82.
+\bibitem{J}
+W.~B.~Johnson, \emph{A complementary universal conjugate Banach space and its relation to the approximation problem}, Israel J. Math. \textbf{13} (1972), 301--310.
+\bibitem{K}
+T.~Kania, \emph{A reflexive Banach space whose algebra of operators is not a Grothendieck space}, J. Math. Anal. Appl. \textbf{401} (2013), 242--243.
+\bibitem{KL}
+T.~Kania and N.~J.~Laustsen, \emph{Uniqueness of the maximal ideal of operators on the $\ell_p$-sum of $\ell_\infty^n$ $(n\in\mathbb N)$ for $1<p<\infty$}, Math. Proc. Cambridge Philos. Soc. \textbf{160} (2016), 413--421.
+\bibitem{MMP}
+M.~Mart\'in, J.~Mer\'i and M.~Popov, \emph{On the numerical index of real $L_p(\mu)$-spaces}, Israel J. Math. \textbf{184} (2011), 183--192.
+\bibitem{P}
+H.~Pfitzner, \emph{Weak compactness in the dual of a $C^*$-algebra is determined commutatively}, Math. Ann. \textbf{298} (1994), 349--371.
+\bibitem{PX}
+I.~A. Polyrakis and F.~Xanthos, \emph{Cone characterization of Grothendieck spaces and Banach spaces containing $c_0$}, Positivity \textbf{15} (2011), 677--693.
+\end{thebibliography}
+\end{document}
